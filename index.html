@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chloe Chan — marketing graduate turning audience data into brands people care about. Digital campaigns, consumer insights and marketing analytics.">
+<title>Chloe Chan — Marketing · Analytics · Content</title>
+<style>
+  :root {
+    --ink: #14181f;
+    --ink-soft: #39404b;
+    --muted: #6b7280;
+    --paper: #f7f6f2;
+    --card: #ffffff;
+    --line: #e3e2dc;
+    --coral: #e4572e;
+    --teal: #16776f;
+    --amber: #d89a2c;
+    --blue: #3b6fb6;
+    --shadow: 0 12px 32px rgba(20, 24, 31, 0.06);
+    --radius: 14px;
+    --max: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 100; }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247, 246, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: #fff;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--ink-soft); }
+  .nav-links a { position: relative; padding: 6px 0; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--coral); }
+  .nav-links a.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--coral);
+  }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--ink); border-radius: 999px; padding: 9px 18px;
+    font-size: 14px; font-weight: 600; cursor: pointer; background: transparent; color: var(--ink);
+    transition: transform 0.2s, background 0.2s, color 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: var(--coral); border-color: var(--coral); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+  .hamburger { display: none; border: 1px solid var(--line); background: var(--card); border-radius: 9px; padding: 7px 10px; cursor: pointer; }
+  .hamburger span { display: block; width: 18px; height: 2px; background: var(--ink); margin: 3px 0; }
+
+  .hero { padding: 84px 0 44px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; opacity: 0.35;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+  }
+  .hero-inner { position: relative; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--coral); }
+  h1 { font-size: clamp(46px, 7vw, 88px); line-height: 1.02; letter-spacing: -0.055em; margin: 18px 0 14px; font-weight: 750; }
+  .hero-tagline { font-size: clamp(17px, 2.2vw, 22px); line-height: 1.55; color: var(--ink-soft); max-width: 620px; margin: 0; }
+  .hero-tagline strong { color: var(--ink); font-weight: 700; }
+  .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 13px; font-size: 13px; color: var(--ink-soft); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; box-shadow: var(--shadow);
+  }
+  .hero-card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+  .hero-card-name { font-size: 26px; font-weight: 750; letter-spacing: -0.03em; margin: 6px 0 2px; }
+  .hero-card-role { font-size: 13px; color: var(--muted); }
+  .mini-chart { display: flex; align-items: flex-end; gap: 7px; height: 92px; margin: 22px 0 8px; }
+  .mini-chart i { display: block; flex: 1; border-radius: 4px 4px 0 0; background: var(--line); }
+  .mini-chart i:nth-child(4), .mini-chart i:nth-child(6) { background: var(--teal); }
+  .hero-card-foot { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .metrics { padding: 22px 0 70px; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .metric {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 20px; position: relative; overflow: hidden;
+  }
+  .metric::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent, var(--coral)); }
+  .metric-value { font-size: clamp(30px, 4vw, 44px); font-weight: 750; letter-spacing: -0.05em; line-height: 1.1; }
+  .metric-value .suffix { color: var(--accent, var(--coral)); }
+  .metric-label { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .metric-source { font-size: 11px; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+  section { scroll-margin-top: 84px; }
+  .block { padding: 68px 0; border-top: 1px solid var(--line); }
+  .block-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+  .block-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); }
+  h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.04em; margin: 8px 0 0; font-weight: 750; }
+  .block-intro { max-width: 420px; color: var(--ink-soft); font-size: 15px; margin: 0; }
+
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .case {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; display: flex; flex-direction: column; min-height: 380px;
+  }
+  .case-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .case h3 { font-size: 21px; line-height: 1.3; letter-spacing: -0.02em; margin: 12px 0 6px; }
+  .case-org { font-size: 13px; color: var(--muted); }
+  .case-desc { font-size: 14px; color: var(--ink-soft); margin: 16px 0 0; }
+  .case-viz { margin-top: auto; padding-top: 22px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+  .bar-row span:first-child { width: 92px; color: var(--muted); flex-shrink: 0; }
+  .bar-track { flex: 1; height: 8px; background: #f0efe9; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 0.9s cubic-bezier(.2,.8,.2,1); }
+  .in-view .bar-fill { transform: scaleX(var(--w)); }
+  .bar-row b { width: 54px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .case-note { font-size: 11px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+
+  .flow {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: stretch; margin-top: 8px;
+  }
+  .flow-step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px; position: relative; }
+  .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--coral); font-weight: 700; z-index: 2; }
+  .flow-num { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; }
+  .flow-step h3 { font-size: 18px; margin: 10px 0 6px; letter-spacing: -0.02em; }
+  .flow-step p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+  .timeline { position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 138px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+  .tl-item { display: grid; grid-template-columns: 122px 1fr; gap: 42px; padding-bottom: 30px; position: relative; }
+  .tl-date { text-align: right; font-size: 13px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+  .tl-item::before { content: ""; position: absolute; left: 133px; top: 11px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--coral); z-index: 2; }
+  .tl-body { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .tl-body h3 { font-size: 19px; margin: 0 0 2px; letter-spacing: -0.02em; }
+  .tl-role { font-size: 13px; color: var(--coral); font-weight: 600; margin-bottom: 12px; }
+  .tl-body ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 14px; }
+  .tl-body li + li { margin-top: 5px; }
+
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .project {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .project-visual { height: 108px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); position: relative; overflow: hidden; margin-bottom: 6px; }
+  .project-visual.one { background: repeating-linear-gradient(135deg, #e8e5dc 0 14px, #f2f0e9 14px 28px); }
+  .project-visual.two { background: linear-gradient(90deg, #e9efec 0 62%, #d8e5e0 62% 100%); }
+  .project-visual.three { background: radial-gradient(circle at 30% 60%, #f3e4d9 0 18%, transparent 18%), radial-gradient(circle at 68% 40%, #e6ecef 0 22%, transparent 22%), #f4f2ec; }
+  .project-visual em { position: absolute; left: 14px; bottom: 12px; font-style: normal; font-size: 11px; letter-spacing: 0.1em; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; }
+  .project h3 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+  .project-meta { font-size: 12px; color: var(--muted); }
+  .project p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .project-stat { font-size: 13px; font-weight: 700; color: var(--teal); margin-top: auto; padding-top: 10px; }
+
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .edu-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .edu-card h3 { font-size: 20px; margin: 6px 0 2px; letter-spacing: -0.02em; }
+  .edu-card .sub { font-size: 14px; color: var(--ink-soft); }
+  .edu-card .when { font-size: 12px; color: var(--muted); }
+  .edu-card ul { padding-left: 18px; font-size: 13px; color: var(--ink-soft); margin: 14px 0 0; }
+  .edu-card li + li { margin-top: 5px; }
+  .credential-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .cred { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .cred b { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .cred p { font-size: 13px; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+
+  .community { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .comm { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .comm-year { font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 3px; min-width: 92px; }
+  .comm h3 { font-size: 15px; margin: 0 0 3px; }
+  .comm p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+  .contact { background: var(--ink); color: #fff; border-radius: 20px; padding: 52px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; margin: 68px 0 28px; }
+  .contact .block-kicker { color: #ff9b7a; }
+  .contact h2 { font-size: clamp(30px, 4vw, 46px); }
+  .contact p { color: #b9c0ca; max-width: 520px; font-size: 15px; }
+  .contact-links { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .contact-links a, .contact-links button {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    border: 1px solid #3b424d; border-radius: 10px; padding: 13px 16px;
+    color: #fff; background: transparent; cursor: pointer; font-size: 14px; text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-links a:hover, .contact-links button:hover { background: #1e2530; border-color: #ff9b7a; }
+  .contact-links span:last-child { color: #ff9b7a; }
+  footer { padding: 20px 0 40px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in-view { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 10px 24px 18px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .nav-links a.active::after { display: none; }
+    .hamburger { display: block; }
+    .hero { padding-top: 56px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .hero-card { max-width: 420px; }
+    .metrics-grid, .cases, .projects, .credential-grid { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-template-columns: repeat(2, 1fr); }
+    .flow-step:not(:last-child)::after { display: none; }
+    .edu-grid, .community, .contact { grid-template-columns: 1fr; }
+    .contact { padding: 34px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { width: calc(100% - 32px); }
+    .metrics-grid, .cases, .projects, .credential-grid, .flow { grid-template-columns: 1fr; }
+    .timeline::before { left: 6px; }
+    .tl-item { grid-template-columns: 1fr; gap: 8px; padding-left: 28px; }
+    .tl-date { text-align: left; }
+    .tl-item::before { left: 1px; top: 7px; }
+    .block-head { flex-direction: column; align-items: flex-start; }
+    .nav-actions .btn-ghost { display: none; }
+    .contact { padding: 26px 22px; border-radius: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .bar-fill { transform: scaleX(var(--w)); }
+  }
+  @media print {
+    .nav, .hero-cta, .contact-links, .skip { display: none !important; }
+    body { background: #fff; }
+    .reveal { opacity: 1; transform: none; }
+    .case, .metric, .project, .tl-body, .edu-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">CC</span><span>Chloe Chan</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#impact" class="active">Impact</a>
+      <a href="#cases">Case studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" type="button" onclick="window.print()">Print</button>
+      <a class="btn btn-dark" href="#contact">Get in touch</a>
+      <button class="hamburger" type="button" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Marketing · Analytics · Content</span>
+        <h1>Chloe Chan</h1>
+        <p class="hero-tagline">I turn audience data into <strong>practical brand and growth decisions</strong> — from campaign dashboards to the stories people actually stop for.</p>
+        <div class="hero-meta">
+          <span class="chip">MSc Marketing, HKU</span>
+          <span class="chip">Hong Kong SAR</span>
+          <span class="chip">Cantonese · English · Mandarin</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="#impact">See the numbers <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#projects">Selected work</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Performance snapshot">
+        <div class="hero-card-label">Performance snapshot</div>
+        <div class="hero-card-name">Campaigns &amp; content</div>
+        <div class="hero-card-role">Beauty · banking · advertising · community</div>
+        <div class="mini-chart" aria-hidden="true">
+          <i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i>
+          <i style="height:72%"></i><i style="height:60%"></i><i style="height:90%"></i><i style="height:68%"></i>
+        </div>
+        <div class="hero-card-foot">Weekly performance tracking across 80+ retail locations, social channels and survey panels.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="metrics" id="impact" aria-label="Key results">
+    <div class="wrap metrics-grid">
+      <div class="metric reveal" style="--accent: var(--coral)">
+        <div class="metric-value"><span class="count" data-to="1.2">0</span><span class="suffix">M</span></div>
+        <div class="metric-label">social impressions from a product launch</div>
+        <div class="metric-source">L'Oréal Hong Kong · 2025</div>
+      </div>
+      <div class="metric reveal" style="--accent: var(--teal)">
+        <div class="metric-value"><span class="suffix">+</span><span class="count" data-to="24">0</span><span class="suffix">%</span></div>
+        <div class="metric-label">above the engagement target</div>
+        <div class="metric-source">L'Oréal Hong Kong · 2025</div>
+      </div>
+      <div class="metric reveal" style="--accent: var(--amber)">
+        <div class="metric-value"><span class="count" data-to="6.8">0</span><span class="suffix">K</span></div>
+        <div class="metric-label">organic followers on a passion project</div>
+        <div class="metric-source">Hidden Hong Kong · 2023–present</div>
+      </div>
+      <div class="metric reveal" style="--accent: var(--blue)">
+        <div class="metric-value"><span class="count" data-to="420">0</span></div>
+        <div class="metric-label">valid survey responses analysed for one study</div>
+        <div class="metric-source">HKU marketing analytics project · 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cases">
+    <div class="wrap">
+      <div class="block-head">
+        <div><span class="block-kicker">01 / Case studies</span><h2>Where the numbers came from</h2></div>
+        <p class="block-intro">Three projects where research, channels and measurement came together. Bar lengths are illustrative; labels show the reported figures.</p>
+      </div>
+      <div class="cases">
+        <article class="case reveal" style="--accent: var(--coral)">
+          <span class="case-tag">Integrated campaign</span>
+          <h3>A launch built to travel</h3>
+          <div class="case-org">L'Oréal Hong Kong · Consumer Products Division</div>
+          <p class="case-desc">Supported campaigns across Instagram, YouTube, TikTok and retail. Coordinated product seeding with micro-influencers and tracked reach, engagement and earned content.</p>
+          <div class="case-viz">
+            <div class="bar-row"><span>Impressions</span><div class="bar-track"><div class="bar-fill" style="--w:100%"></div></div><b>1.2M</b></div>
+            <div class="bar-row"><span>Engagement</span><div class="bar-track"><div class="bar-fill" style="--w:82%"></div></div><b>+24%</b></div>
+            <div class="bar-row"><span>Creators</span><div class="bar-track"><div class="bar-fill" style="--w:44%"></div></div><b>35</b></div>
+            <div class="case-note">Weekly sales and media performance reviewed from 80+ retail locations.</div>
+          </div>
+        </article>
+
+        <article class="case reveal" style="--accent: var(--teal)">
+          <span class="case-tag">Performance marketing</span>
+          <h3>Smaller tests, better clicks</h3>
+          <div class="case-org">HSBC Hong Kong · Wealth and Personal Banking</div>
+          <p class="case-desc">Built weekly dashboards on impressions, CTR, conversion and cost per acquisition for youth campaigns. Ran A/B tests on email subject lines and landing-page calls to action.</p>
+          <div class="case-viz">
+            <div class="bar-row"><span>Open rate</span><div class="bar-track"><div class="bar-fill" style="--w:79%"></div></div><b>+11%</b></div>
+            <div class="bar-row"><span>Click-through</span><div class="bar-track"><div class="bar-fill" style="--w:62%"></div></div><b>+7%</b></div>
+            <div class="bar-row"><span>Survey</span><div class="bar-track"><div class="bar-fill" style="--w:94%"></div></div><b>1.5K+</b></div>
+            <div class="case-note">1,500+ survey responses summarised into pain points for the digital product team.</div>
+          </div>
+        </article>
+
+        <article class="case reveal" style="--accent: var(--blue)">
+          <span class="case-tag">Consumer research</span>
+          <h3>Four segments, one clearer plan</h3>
+          <div class="case-org">HKU · Sustainable fashion consulting project</div>
+          <p class="case-desc">Segmented Gen Z customers for a sustainable fashion start-up and proposed a creator-led campaign with a projected reduction in acquisition cost.</p>
+          <div class="case-viz">
+            <div class="bar-row"><span>Responses</span><div class="bar-track"><div class="bar-fill" style="--w:88%"></div></div><b>420</b></div>
+            <div class="bar-row"><span>Segments</span><div class="bar-track"><div class="bar-fill" style="--w:50%"></div></div><b>4</b></div>
+            <div class="bar-row"><span>CPA</span><div class="bar-track"><div class="bar-fill" style="--w:36%"></div></div><b>−18%</b></div>
+            <div class="case-note">Factor, cluster and regression analysis in SPSS; differentiated messages, channels and offers.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="block-head">
+        <div><span class="block-kicker">02 / How I work</span><h2 id="method-title">Signal to story to strategy</h2></div>
+        <p class="block-intro">The same loop runs through every project: gather evidence, find the human pattern, then commit to a decision.</p>
+      </div>
+      <div class="flow reveal">
+        <div class="flow-step"><div class="flow-num">STEP 01</div><h3>Collect the signal</h3><p>Dashboards, social listening, surveys and sales data — cleaned and checked before interpretation.</p></div>
+        <div class="flow-step"><div class="flow-num">STEP 02</div><h3>Find the pattern</h3><p>Segmentation, A/B tests and trend analysis that turn scattered numbers into a readable picture.</p></div>
+        <div class="flow-step"><div class="flow-num">STEP 03</div><h3>Build the story</h3><p>Bilingual content, creator partnerships and channel plans that give the insight a life outside a spreadsheet.</p></div>
+        <div class="flow-step"><div class="flow-num">STEP 04</div><h3>Measure and adjust</h3><p>Weekly reporting against clear targets so the next decision is better than the last one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="block-head">
+        <div><span class="block-kicker">03 / Experience</span><h2>Where I've done it</h2></div>
+        <p class="block-intro">Beauty, banking, advertising and community media — mostly at the intersection of content and measurement.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-date">Jun – Aug 2025</div>
+          <div class="tl-body">
+            <h3>L'Oréal Hong Kong</h3>
+            <div class="tl-role">Marketing Intern — Consumer Products Division</div>
+            <ul>
+              <li>Supported integrated campaigns across Instagram, YouTube, TikTok and retail channels.</li>
+              <li>Analysed weekly sales and media performance from more than 80 retail locations.</li>
+              <li>Coordinated product seeding with 35 micro-influencers; launch reached 1.2M impressions and beat its engagement target by 24%.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">Jun – Aug 2024</div>
+          <div class="tl-body">
+            <h3>HSBC Hong Kong</h3>
+            <div class="tl-role">Digital Marketing Intern — Wealth and Personal Banking</div>
+            <ul>
+              <li>Built weekly dashboards covering impressions, CTR, conversion and cost per acquisition.</li>
+              <li>A/B tested email subject lines and landing-page CTAs; the winning email lifted open rate 11% and CTR 7%.</li>
+              <li>Summarised pain points from 1,500+ survey responses for the digital product team.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">Jun – Aug 2023</div>
+          <div class="tl-body">
+            <h3>Ogilvy Hong Kong</h3>
+            <div class="tl-role">Account Management Intern</div>
+            <ul>
+              <li>Prepared competitor reviews, audience profiles, creative briefs and post-campaign reports.</li>
+              <li>Turned weekly social listening into readable cultural-trend summaries.</li>
+              <li>Presented a Gen Z content proposal; two formats were adopted into the final campaign plan.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">Sep 2022 – May 2023</div>
+          <div class="tl-body">
+            <h3>Harbour &amp; Pine Coffee</h3>
+            <div class="tl-role">Social Media and Community Assistant (part-time)</div>
+            <ul>
+              <li>Planned bilingual Instagram and Xiaohongshu content; grew followers from 2,800 to 4,600 in eight months.</li>
+              <li>Ran a UGC campaign with 170+ customer posts and two community events for 120+ participants.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="block-head">
+        <div><span class="block-kicker">04 / Selected projects</span><h2>Work I chose to make</h2></div>
+        <p class="block-intro">Independent and academic projects where I set the question, did the analysis and shipped something tangible.</p>
+      </div>
+      <div class="projects">
+        <article class="project reveal">
+          <div class="project-visual one"><em>Hidden Hong Kong</em></div>
+          <h3>Hidden Hong Kong</h3>
+          <div class="project-meta">Personal creative project · 2023 – present</div>
+          <p>A bilingual neighbourhood and street-photography account built from scratch, with short videos and photo stories.</p>
+          <div class="project-stat">6,800+ organic followers · 90+ stories</div>
+        </article>
+        <article class="project reveal">
+          <div class="project-visual two"><em>Gen Z beauty trends</em></div>
+          <h3>Gen Z Beauty Trends Dashboard</h3>
+          <div class="project-meta">Independent analytics project · 2025</div>
+          <p>Cleaned public social engagement data and built a Tableau dashboard comparing topics, formats and engagement patterns.</p>
+          <div class="project-stat">Insight → 3-month content strategy</div>
+        </article>
+        <article class="project reveal">
+          <div class="project-visual three"><em>Sustainable fashion</em></div>
+          <h3>HK Sustainable Fashion Consumer Study</h3>
+          <div class="project-meta">Team Lead · HKU marketing analytics · 2026</div>
+          <p>Designed a bilingual survey, ran factor, cluster and regression analysis, and translated four segments into channel and offer recommendations.</p>
+          <div class="project-stat">420 valid responses · 4 segments</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="block-head">
+        <div><span class="block-kicker">05 / About</span><h2>Training, credentials, community</h2></div>
+        <p class="block-intro">Two universities, one semester in Copenhagen, and a few roles where communication did the heavy lifting.</p>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="when">Sep 2025 – Aug 2026 (expected) · Hong Kong SAR</div>
+          <h3>The University of Hong Kong</h3>
+          <div class="sub">MSc in Marketing · HKU Business School</div>
+          <ul>
+            <li>Focus: digital marketing, consumer insights, marketing analytics, CRM and brand management.</li>
+            <li>Recipient of the HKU Business School MSc Entrance Scholarship.</li>
+            <li>Consulting project: Gen Z segmentation for a sustainable fashion start-up.</li>
+          </ul>
+        </div>
+        <div class="edu-card reveal">
+          <div class="when">Sep 2021 – Jun 2025 · Hong Kong SAR</div>
+          <h3>HKUST</h3>
+          <div class="sub">BBA in Management · Minor in Marketing</div>
+          <ul>
+            <li>CGA 3.65/4.30; Dean's List in 2022–23 and 2023–24.</li>
+            <li>Final-year project on short-form video and Gen Z purchase intention.</li>
+            <li>Exchange at Copenhagen Business School, Jan – May 2024.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="credential-grid">
+        <div class="cred"><b>Certifications</b><p>Google Analytics (2025)<br>Meta Certified Digital Marketing Associate (2025)<br>HubSpot Content Marketing (2024)</p></div>
+        <div class="cred"><b>Awards</b><p>HKU MSc Entrance Scholarship (2025)<br>HKUST Marketing Case Competition, First Runner-up (2024)<br>HKUST Dean's List</p></div>
+        <div class="cred"><b>Interests</b><p>Street photography · trail running · specialty coffee · sustainable fashion · travel journaling · independent bookstores</p></div>
+      </div>
+      <div class="community reveal" style="margin-top:18px">
+        <div class="comm"><div class="comm-year">2025 – 2026</div><div><h3>HKU Marketing Society</h3><p>Vice President, External Relations — led a six-member team, built industry partnerships and delivered four events for 300+ students.</p></div></div>
+        <div class="comm"><div class="comm-year">2024 – present</div><div><h3>InspiringHK Sports Foundation</h3><p>Volunteer Communications Assistant — community photography and bilingual participant stories.</p></div></div>
+        <div class="comm"><div class="comm-year">2022 – 2023</div><div><h3>HKUST Business Students' Union</h3><p>Marketing Officer — campaign materials for student events and career workshops; registrations up 30%.</p></div></div>
+        <div class="comm"><div class="comm-year">2021 – 2022</div><div><h3>Enactus HKUST</h3><p>Project Member — Cantonese social media guides and digital-marketing workshops for neighbourhood retailers.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="contact reveal">
+      <div>
+        <span class="block-kicker">06 / Contact</span>
+        <h2>Let's make the next thing measurable.</h2>
+        <p>Open to marketing, analytics and content roles in Hong Kong and beyond. Happy to talk campaigns, consumer research or a street-photography detour.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com"><span>Email</span><span>your.email@example.com ↗</span></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span><span>Add your profile ↗</span></a>
+        <button type="button" onclick="window.print()"><span>Save a copy</span><span>Print / PDF ↗</span></button>
+      </div>
+    </div>
+    <footer>
+      <span>© 2026 Chloe Chan · Built from the CV</span>
+      <span>Marketing · Analytics · Content</span>
+    </footer>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var hamburger = document.getElementById('hamburger');
+    var links = document.getElementById('navLinks');
+    hamburger.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var revealEls = document.querySelectorAll('.reveal');
+    var counters = document.querySelectorAll('.count');
+
+    function animateCount(el) {
+      var target = parseFloat(el.dataset.to);
+      var decimals = target % 1 !== 0 ? 1 : 0;
+      if (reduce) { el.textContent = target.toFixed(decimals); return; }
+      var start = performance.now(), duration = 1100;
+      function frame(now) {
+        var p = Math.min((now - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          entry.target.querySelectorAll('.count').forEach(animateCount);
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.22 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('in-view'); });
+      counters.forEach(animateCount);
+    }
+
+    var sections = ['impact', 'cases', 'experience', 'projects', 'about', 'contact'];
+    var navLinks = links.querySelectorAll('a');
+    function onScroll() {
+      var pos = window.scrollY + 120;
+      var active = sections[0];
+      sections.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.offsetTop <= pos) active = id;
+      });
+      navLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + active);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>
